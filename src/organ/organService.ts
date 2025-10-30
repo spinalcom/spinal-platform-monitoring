@@ -478,7 +478,6 @@ export class OrganService {
     }
   }
 
-
   public async getOrganRam(organId: string, begin: number, end: number) {
     try {
       const context = SpinalGraphService.getContext('organList');
@@ -487,11 +486,10 @@ export class OrganService {
       );
       for (const organ of organs) {
         if (organ.getId().get() === organId) {
-            organ.get
           const endpoints = await organ.getChildren('hasBmsEndpoint');
           for (const endpoint of endpoints) {
             //if organ is a hub , return ram_res , else return ram_history
-            if ( ['ram_history','ram_res'].includes(endpoint.getName().get())) {
+            if (['ram_history', 'ram_res'].includes(endpoint.getName().get())) {
               // @ts-ignore
               SpinalGraphService._addNode(endpoint);
               const timeSeriesIntervalDate = {
@@ -511,10 +509,6 @@ export class OrganService {
       return error;
     }
   }
-
-
-
-
 
   public async getOrgans(): Promise<IOrgan[]> {
     try {

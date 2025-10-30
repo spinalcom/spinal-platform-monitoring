@@ -33,6 +33,7 @@ import { RegisterRoutes } from './routes';
 import * as swaggerUi from 'swagger-ui-express';
 const jsonFile = require('../dist/swagger.json');
 var history = require('connect-history-api-fallback');
+import './pubsub/subscriber';
 /**
  *
  *
@@ -75,10 +76,10 @@ function Server(): express.Express {
     res.sendFile(path.resolve(__dirname, '../vue-client/dist', 'index.html'));
   });
   
-  app.listen(config.api.port, () => {
-    console.log(`app listening at http://localhost:${config.api.port} ....`);
+  app.listen(5051, () => {
+    console.log(`app listening at http://localhost:${5051} ....`);
     console.log(
-      `Access the swagger ui at http://localhost:${config.api.port}/api-docs ....`
+      `Access the swagger ui at http://localhost:${5051}/api-docs ....`
     );
   });
 

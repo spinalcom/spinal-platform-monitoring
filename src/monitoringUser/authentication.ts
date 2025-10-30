@@ -31,12 +31,18 @@ export function expressAuthentication(
   scopes?: string[]
 ): Promise<any> {
   if (securityName === 'jwt') {
-    const token =
+    let token;
+    try {
+      token =
       request.body.token ||
       request.query.token ||
       request.headers['x-access-token'] ||
       request.headers['authorization']?.split(' ')[1];
 
+    } catch (error) {
+      console.error("Erreur lors du traitement du token d'authorization :", error);
+      token = undefined; // Assure que le process continue sans planter
+    }
     
 
     return new Promise((resolve, reject) => {

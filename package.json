@@ -1,7 +1,7 @@
 {
   "name": "spinal-platform-monitoring",
   "version": "1.0.0",
-  "description": "",
+  "description": "## Overview",
   "main": "dist/index.js",
   "types": "declarations",
   "scripts": {
@@ -11,7 +11,8 @@
     "swagger-gen": "tsoa spec --swaggerDir=./dist --entryFile=./src/server.ts",
     "routes-gen": "tsoa routes --entryFile=./src/server.ts --routesDir=./src",
     "copy-swagger-ui": "cp -r ./src/swagger-ui ./dist/swagger-ui",
-    "tsoa": "tsoa"
+    "tsoa": "tsoa",
+    "start": "npm run build && npm run dev"
   },
   "repository": {
     "type": "git",
@@ -50,6 +51,8 @@
     "method-override": "^3.0.0",
     "moment": "^2.29.4",
     "morgan": "^1.10.0",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1",
     "spinal-core-connectorjs": "git+https://github.com/spinalcom/spinal-core-connectorjs.git",
     "spinal-core-connectorjs_type": "git+https://github.com/spinalcom/spinal-core-connectorjs_type.git",
     "spinal-env-viewer-graph-service": "git+https://github.com/spinalcom/Spinal-Graph-Service.git",
@@ -59,5 +62,6 @@
     "spinal-model-graph": "git+https://github.com/spinalcom/spinal-model-graph.git",
     "swagger-ui-express": "^4.1.6",
     "tsoa": "^5.1.1"
-  }
+  },
+  "keywords": []
 }

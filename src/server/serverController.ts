@@ -96,4 +96,40 @@ export class ServersController extends Controller {
     this.setStatus(201); // set return status 201rt
     return new ServerService().pushDataServer(requestBody)
   }
+
+  // ✅ NOUVEAU ENDPOINT
+ 
+  @Get('{serverId}/pushDataServer')
+  public async getPushDataServer(
+    @Path() serverId: string
+  ): Promise<any> {
+    this.setStatus(200);
+    return new ServerService().getPushDataServer(serverId);
+  }
+}
+
+
+
+@Route('metrics')
+export class MetricsController extends Controller {
+  /**
+   * Récupère les valeurs time series pour une métrique d'un serveur.
+   * @param serverId L'identifiant du serveur cible
+   * @param endpointName Le nom de la métrique (cpuUsage, ramUsage...)
+   * @param range Période temporelle à extraire ('1h', '1d', '1w')
+   */
+  @SuccessResponse('200', 'OK')
+  @Get('{serverId}/{endpointName}')
+  public async getMetricsData(
+    @Path() serverId: string,
+    @Path() endpointName: string,
+    @Query() range: string = '1h'
+  ): Promise<{ labels: string[], values: number[] }> {
+    const data = await new ServerService().getMetricsData(serverId, endpointName, range);
+    console.log(`Data for:`, data);
+    return {
+      labels: data.labels?.map(d => new Date(d).toLocaleString()),
+      values: data.datasets[0].data?.map(d => d)
+    };
+  }
 }
