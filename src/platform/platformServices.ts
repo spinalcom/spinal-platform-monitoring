@@ -614,7 +614,7 @@ export class PlatformService {
 
   public generateTokenBosAdmin(platformName: string) {
     const dotenv = require('dotenv');
-    dotenv.config();
+    dotenv.config({ quiet: true });
     let token = jwt.sign(
       { platformName: platformName },
       process.env.TOKEN_SECRET,

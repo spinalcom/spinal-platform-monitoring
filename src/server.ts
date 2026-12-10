@@ -21,16 +21,16 @@
  * with this file. If not, see
  * <http://resources.spinalcom.com/licenses.pdf>.
  */
-import * as express from 'express';
-import * as fileUpload from 'express-fileupload';
-import * as cors from 'cors';
-import * as morgan from 'morgan';
+import express = require('express');
+import fileUpload = require('express-fileupload');
+import cors = require('cors');
+import morgan = require('morgan');
 import config from './config';
 import path = require('path');
 // import * as methodOverride from 'method-override';
 import { RegisterRoutes } from './routes';
 // import { Response as ExResponse, Request as ExRequest } from 'express';
-import * as swaggerUi from 'swagger-ui-express';
+import swaggerUi = require('swagger-ui-express');
 const jsonFile = require('../dist/swagger.json');
 var history = require('connect-history-api-fallback');
 /**
@@ -40,6 +40,8 @@ var history = require('connect-history-api-fallback');
  */
 function Server(): express.Express {
   const app = express();
+  // Express 5: keep the Express 4 query parsing (nested objects)
+  app.set('query parser', 'extended');
 
   // enable files upload
   app.use(
@@ -56,6 +58,11 @@ function Server(): express.Express {
       extended: true,
     })
   );
+  // Express 5 leaves req.body undefined when no body parser ran (the authentication reads req.body.token)
+  app.use((req, res, next) => {
+    if (req.body === undefined) req.body = {};
+    next();
+  });
   // app.use(methodOverride());
 
   app.use('/static', express.static(path.join(__dirname, 'public')));

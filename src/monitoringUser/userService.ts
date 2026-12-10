@@ -187,7 +187,7 @@ export class UserService {
                   let token = jwt.sign(
                     { userId: user.getId().get() },
                     'RANDOM_TOKEN_SECRET',
-                    { expiresIn: process.env.EXPIRESIN_TOKEN }
+                    { expiresIn: process.env.EXPIRESIN_TOKEN as jwt.SignOptions['expiresIn'] }
                   );
                   let decodedToken = jwt_decode(token);
                   const tokenContext = SpinalGraphService.getContext(
@@ -293,7 +293,7 @@ export class UserService {
                   let token = jwt.sign(
                     { userId: user.getId().get() },
                     'RANDOM_TOKEN_SECRET',
-                    { expiresIn: process.env.EXPIRESIN_TOKEN },
+                    { expiresIn: process.env.EXPIRESIN_TOKEN as jwt.SignOptions['expiresIn'] },
                   );
                   let decodedToken = jwt_decode(token);
                   const tokenContext = SpinalGraphService.getContext(

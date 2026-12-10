@@ -28,7 +28,7 @@ import { performance } from 'perf_hooks';
 import { google } from 'googleapis';
 import { JWT } from 'google-auth-library';
 // @ts-ignore
-import * as moment from 'moment'
+import moment = require('moment')
 const chat = google.chat('v1');
 export function notificationGoogleChat() {
   console.log('Init connection to Google Services...');

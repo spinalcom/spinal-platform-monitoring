@@ -35,5 +35,5 @@ if (getEnvValue("MONITORING_ADMIN_PASSWORD") === '""') {
   setEnvValue('MONITORING_ADMIN_PASSWORD', password);
 }
 console.log(getEnvValue("MONITORING_ADMIN_PASSWORD"));
-dotenv.config();
+dotenv.config({ quiet: true });
 require('./dist/index.js');
