@@ -22,7 +22,6 @@
  * <http://resources.spinalcom.com/licenses.pdf>.
  */
 
-import * as ejs from 'ejs';
 import * as path from 'path';
 import * as fs from 'fs';
 import { performance } from 'perf_hooks';
