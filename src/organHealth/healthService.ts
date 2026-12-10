@@ -233,6 +233,7 @@ async function createDumpEndpoint(
   organNode: SpinalNode<any>,
   initialValue: number
 ) {
+  // @ts-ignore
   SpinalGraphService._addNode(organNode);
   const dumpEndpoint: InputDataEndpoint = {
     id: '0',
@@ -261,6 +262,7 @@ async function updateDumpEndpoint(
     (endpoint) => endpoint.getName().get() === 'dump_size'
   );
   if (dumpEndpoint) {
+    // @ts-ignore
     SpinalGraphService._addNode(dumpEndpoint);
     var timeseries = await spinalServiceTimeSeries().getOrCreateTimeSeries(
       dumpEndpoint.getId().get()
